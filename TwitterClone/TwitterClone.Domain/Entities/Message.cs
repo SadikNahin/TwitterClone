@@ -4,7 +4,7 @@ using System.Text;
 
 namespace TwitterClone.Domain.Entities
 {
-    internal class Message : BaseEntity
+    public class Message : BaseEntity
     {
         private Guid _senderId;
         private Guid _receiverId;

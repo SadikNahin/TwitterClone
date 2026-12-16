@@ -1,43 +1,49 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TwitterClone.Application.Dtos;
+using TwitterClone.Application.Interfaces;
+using TwitterClone.Domain.Entities;
 
 namespace TwitterClone.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    //[Authorize]
     public class UsersController : ControllerBase
     {
-        public UsersController()
+
+        private readonly IUserService _userService;
+
+        public UsersController(IUserService userService)
         {
+            _userService = userService;
         }
 
         [HttpGet]
         public IActionResult GetUsers()
         {
-            return Ok(new List<object>
-            {
-                new
-                {
-                    UserId = Guid.NewGuid(),
-                    UserName = "user1",
-                },
-                new
-                {
-                    UserId = Guid.NewGuid(),
-                    UserName = "user2",
-                },
-            });
+
+            return Ok(_userService.GetUsers());
         }
 
         [HttpPost]
         [AllowAnonymous]
-        public IActionResult CreatUser()
+        public IActionResult CreatUser([FromBody] CreateUserDto createUserDto)
         {
-            return Ok(new
+
+           var createdUser = _userService.CreateUser(createUserDto);
+            if (createdUser == null)
             {
-                UserId = Guid.NewGuid(),
-                UserName = "user1",
+                return BadRequest("Invalid user data or email already exists.");
+            }
+
+
+            return Ok(new UserDto
+            {
+                Id = createdUser.Id,
+                FirstName = createdUser.FirstName,
+                LastName = createdUser.LastName,
+                Email = createdUser.Email
             });
         }
 
@@ -45,22 +51,25 @@ namespace TwitterClone.Api.Controllers
         [HttpGet("{id}")]
         public IActionResult GetUserById(Guid id)
         {
-            return Ok(new
-            {
-                UserId = id,
-                UserName = "user1",
-            });
+            var user = _userService.GetUserById(id);
+            return user != null ? Ok(user) : NotFound();
         }
 
 
         [HttpPut("{id}")]
-        public IActionResult UpdateUser([FromRoute] Guid id)
+        public IActionResult UpdateUser([FromRoute] Guid id, [FromBody] UpdateUserDto updateUserDto)
         {
-            return Ok(new
+          
+            var user = _userService.UpdateUser(id, updateUserDto);
+
+            if(user == null)
             {
-                UserId = id,
-                UserName = "updateduser" + id.ToString(),
-            });
+                return NotFound("User not found");
+            }
+
+
+            return Ok(user);
+            
         }
 
 
@@ -76,7 +85,15 @@ namespace TwitterClone.Api.Controllers
 
         public IActionResult DeleteUser([FromRoute] Guid id)
         {
-            return Ok("User deleted successfully");
+            var user = _userService.GetUserById(id);
+            if (user == null)
+            {
+                return NotFound("User not found");
+            }
+
+            var IsDeleted = _userService.DeleteUser(id  );
+            return Ok(IsDeleted);     
+
         }
 
     }

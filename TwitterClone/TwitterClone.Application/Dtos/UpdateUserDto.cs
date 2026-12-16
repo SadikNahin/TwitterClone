@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Text;
+
+namespace TwitterClone.Application.Dtos
+{
+    public class UpdateUserDto
+    {
+      
+        public required string FirstName { get; set; }
+
+      
+        public required string LastName { get; set; }
+    }
+}

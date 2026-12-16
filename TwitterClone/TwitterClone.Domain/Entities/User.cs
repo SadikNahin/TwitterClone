@@ -4,9 +4,7 @@ namespace TwitterClone.Domain.Entities
 {
     public class User : BaseEntity, IFollowable, INotifiable
     {
-        private string _firstName;
-        private string _lastName;
-        private string _email;
+       
         
 
         public User() : base(Guid.NewGuid())
@@ -14,7 +12,9 @@ namespace TwitterClone.Domain.Entities
             
         }
 
-        
+        private string _firstName;
+        private string _lastName;
+        private string _email;
 
         public string FirstName { get; set;  }
         public string LastName { get; set; }
