@@ -1,4 +1,6 @@
 
+using TwitterClone.Application;
+using TwitterClone.Infrastructure;
 using TwitterClone.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,7 +12,8 @@ builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
 
 //Repository Registration
-builder.Services.AddSingleton<UserRepository>();
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure();
 
 var app = builder.Build();
 

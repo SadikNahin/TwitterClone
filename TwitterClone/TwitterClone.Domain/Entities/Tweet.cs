@@ -8,8 +8,9 @@ namespace TwitterClone.Domain.Entities
     public class Tweet : BaseEntity, ILikeable
     {
         private Guid _userId;
-
         private string _content;
+
+        public static int MaxContentLength = 200;
 
 
         public Tweet(string content) : base(Guid.NewGuid())
@@ -17,6 +18,11 @@ namespace TwitterClone.Domain.Entities
             _content = content;
         }
 
+        public Tweet(Guid userId, string content) : base(Guid.NewGuid())
+        {
+            _userId = userId;
+            _content = content;
+        }
 
         public Guid UserId
         {
@@ -24,12 +30,17 @@ namespace TwitterClone.Domain.Entities
             set { _userId = value; }
         }
 
-
+        public User User { get; set; }
 
         public string Content
         {
             get { return _content; }
             set { _content = value; }
+        }
+
+        public void AddContent(string content)
+        {
+            _content = content;
         }
 
         public void AddContent(Guid userId, string content)
@@ -41,9 +52,8 @@ namespace TwitterClone.Domain.Entities
         public override string DescribeRecord()
         {
             var baseRecord = base.DescribeRecord();
-            return $"{baseRecord}, Tweet: {Content}, UserId: {UserId}";
+            return $"{baseRecord}, UserId: {UserId}, Content: {Content}";
         }
-
 
         public bool CanBeLiked()
         {
@@ -53,6 +63,6 @@ namespace TwitterClone.Domain.Entities
             }
             return true;
         }
-
     }
+
 }

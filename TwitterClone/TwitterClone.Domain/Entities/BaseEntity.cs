@@ -1,37 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace TwitterClone.Domain.Entities
+﻿namespace TwitterClone.Domain.Entities
 {
     public class BaseEntity
     {
-        public Guid Id { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public DateTime? _updatedAt { get; set; }
-        public Guid _createdBy { get; set; }
-        public Guid? _updatedBy { get; set; }
+        public Guid Id { get; private set; }
+        public DateTime CreatedAt { get; private set; }
+        public DateTime? ModifiedAt { get; private set; }
+        public Guid CreatedBy { get; private set; }
+        public Guid? ModifiedBy { get; private set; }
 
-
-
-        public BaseEntity(Guid guid)
+        public BaseEntity(Guid id)
         {
-            Id = Guid.NewGuid();
+            Id = id;
             CreatedAt = DateTime.UtcNow;
+        }
+
+        public void MarkAsModified()
+        {
+            ModifiedAt = DateTime.UtcNow;
         }
 
         public virtual string DescribeRecord()
         {
-
-            return $"Id: {Id}, CreatedAt: {CreatedAt}, UpdatedAt: {_updatedAt}, CreatedBy: {_createdBy}, UpdatedBy: {_updatedBy}";
-
-
-
+            return $"BaseEntity: Id: {Id}, CreatedAt: {CreatedAt}, ModifiedAt: {ModifiedAt}, CreatedBy: {CreatedBy}, ModifiedBy: {ModifiedBy}";
         }
-
-
-
-
-
     }
 }

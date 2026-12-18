@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using TwitterClone.Application.Interfaces;
+using TwitterClone.Application.Services;
 
 namespace TwitterClone.Api.Controllers
 {
@@ -7,8 +9,12 @@ namespace TwitterClone.Api.Controllers
     [ApiController]
     public class TweetsController : ControllerBase
     {
-        public TweetsController()
+
+
+        private readonly ITweetService _tweetService;
+        public TweetsController(ITweetService tweetService)
         {
+            _tweetService = tweetService;
         }
 
         // GET /api/tweets?userId={userId}
