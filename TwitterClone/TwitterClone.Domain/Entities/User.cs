@@ -1,33 +1,50 @@
-﻿
-
-namespace TwitterClone.Domain.Entities
+﻿namespace TwitterClone.Domain.Entities
 {
     public class User : BaseEntity, IFollowable, INotifiable
     {
-       
-        
 
         public User() : base(Guid.NewGuid())
-        { 
-            
+        {
+
         }
 
         private string _firstName;
         private string _lastName;
         private string _email;
+        private string? _phoneNumber;
 
-        public string FirstName { get; set;  }
-        public string LastName { get; set; }
-        public string Email { get; set; }
+
+        public string FirstName
+        {
+            get { return _firstName; }
+            set { _firstName = value; }
+        }
+
+        public string LastName
+        {
+            get { return _lastName; }
+            set { _lastName = value; }
+        }
+
+        public string Email
+        {
+            get { return _email; }
+            set { _email = value; }
+        }
+
+        public string? PhoneNumber
+        {
+            get { return _phoneNumber; }
+            set { _phoneNumber = value; }
+        }
 
         private List<Guid> _followers = new List<Guid>();
-
         private List<Guid> _inComingNotifications = new List<Guid>();
 
         public override string DescribeRecord()
         {
             var baseRecord = base.DescribeRecord();
-            return $"{baseRecord}, User: {FirstName} {LastName}, Email: {Email}";
+            return $"{baseRecord}, FirstName: {FirstName}, LastName: {LastName}, Email: {Email}, PhoneNumber: {PhoneNumber}";
         }
 
         public void Follow(Guid userId)
@@ -37,7 +54,6 @@ namespace TwitterClone.Domain.Entities
                 _followers.Add(userId);
             }
         }
-
 
         public void Unfollow(Guid userId)
         {
@@ -54,6 +70,5 @@ namespace TwitterClone.Domain.Entities
                 _inComingNotifications.Add(notificationId);
             }
         }
-
     }
 }
