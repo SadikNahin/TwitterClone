@@ -111,7 +111,7 @@ namespace TwitterClone.Application.Services
 
         private static bool IsValidContent(string content)
         {
-            return !string.IsNullOrWhiteSpace(content) && content.Length <= Tweet.MaxContentLength;
+            return !string.IsNullOrWhiteSpace(content) && content.Length <= Tweet.MaxContentLength ;
         }
 
 
